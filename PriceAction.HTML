@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apostila Completa de Price Action</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --bg-primary: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            --bg-secondary: rgba(255, 255, 255, 0.95);
+            --text-primary: #333;
+            --text-secondary: white;
+            --header-bg: linear-gradient(135deg, #1e3c72, #2a5298);
+            --card-bg: white;
+            --border-color: #fdbb2d;
+            --shadow-color: rgba(0, 0, 0, 0.3);
+            --example-bg: #f8f9fa;
+            --highlight-bg: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+            --table-header-bg: #2a5298;
+            --tips-bg: #e7f3ff;
+            --footer-bg: #1e3c72;
+            --buy-border: #28a745;
+            --sell-border: #dc3545;
+            --hover-bg: #e9f5ff;
+            --even-row-bg: #f8f9fa;
+            --svg-stroke: #333;
+            --svg-fill-green: #4CAF50;
+            --svg-fill-red: #f44336;
+            --svg-text: #333;
+        }
+        
+        [data-theme="dark"] {
+            --bg-primary: linear-gradient(135deg, #0f0f0f, #1a1a1a, #2a2a2a);
+            --bg-secondary: rgba(30, 30, 30, 0.95);
+            --text-primary: #e0e0e0;
+            --text-secondary: white;
+            --header-bg: linear-gradient(135deg, #0d1117, #161b22);
+            --card-bg: #1c1c1c;
+            --border-color: #58a6ff;
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --example-bg: #2d2d2d;
+            --highlight-bg: linear-gradient(120deg, #1a2f4a 0%, #1e3a5f 100%);
+            --table-header-bg: #0d1117;
+            --tips-bg: #1a2f4a;
+            --footer-bg: #0d1117;
+            --buy-border: #2ea043;
+            --sell-border: #f85149;
+            --hover-bg: #2d2d2d;
+            --even-row-bg: #252525;
+            --svg-stroke: #e0e0e0;
+            --svg-fill-green: #2ea043;
+            --svg-fill-red: #f85149;
+            --svg-text: #e0e0e0;
+        }
+        
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        header {
+            background: var(--header-bg);
+            color: var(--text-secondary);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 20px;
+            padding: 8px 16px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        h2 {
+            color: var(--text-primary);
+            font-size: 2rem;
+            margin: 30px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--border-color);
+        }
+        
+        h3 {
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            margin: 25px 0 15px;
+        }
+        
+        .pattern-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin: 25px 0;
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .pattern-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .pattern-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .pattern-title {
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            margin-left: 15px;
+        }
+        
+        .pattern-svg {
+            width: 150px;
+            height: 150px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+        }
+        
+        .pattern-description {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+        
+        .example {
+            background: var(--example-bg);
+            border-left: 4px solid var(--text-primary);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .example h4 {
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+        
+        .buy-example {
+            border-left-color: var(--buy-border);
+        }
+        
+        .sell-example {
+            border-left-color: var(--sell-border);
+        }
+        
+        .highlight {
+            background: var(--highlight-bg);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .highlight h3 {
+            color: var(--text-primary);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .pattern-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pattern-table th {
+            background: var(--table-header-bg);
+            color: var(--text-secondary);
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .pattern-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .pattern-table tr:nth-child(even) {
+            background: var(--even-row-bg);
+        }
+        
+        .pattern-table tr:hover {
+            background: var(--hover-bg);
+        }
+        
+        .tips {
+            background: var(--tips-bg);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+        
+        .tips h3 {
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+        
+        .tips ul {
+            padding-left: 20px;
+        }
+        
+        .tips li {
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            background: var(--footer-bg);
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .contact-info {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .contact-info a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .pattern-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .pattern-title {
+                margin: 15px 0 0;
+            }
+            
+            .pattern-svg {
+                margin: 0 auto;
+            }
+            
+            .theme-toggle {
+                position: static;
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <button class="theme-toggle" onclick="toggleTheme()">☀️ Tema Claro</button>
+            <h1>Apostila Completa de Price Action</h1>
+            <p class="subtitle">Análise de Candlesticks com Exemplos Práticos de Compra e Venda</p>
+        </header>
+        
+        <div class="content">
+            <h2>1. Introdução ao Price Action</h2>
+            <p>Price Action é a metodologia de análise de mercados financeiros que se baseia exclusivamente no movimento de preços passados, sem o uso de indicadores técnicos. A análise foca em padrões de candlesticks que revelam a psicologia do mercado e a dinâmica entre compradores e vendedores.</p>
+            
+            <div class="highlight">
+                <h3>Vantagens do Price Action</h3>
+                <ul>
+                    <li>Identificação precisa de pontos de entrada e saída</li>
+                    <li>Funciona em qualquer timeframe (gráficos diários, semanais, intraday)</li>
+                    <li>Baseado na ação real do mercado, sem atrasos de indicadores</li>
+                    <li>Revela a psicologia dos participantes do mercado</li>
+                </ul>
+            </div>
+            
+            <h2>2. Componentes de um Candlestick</h2>
+            <p>Cada candlestick representa a variação de preço em um determinado período (1 minuto, 1 hora, 1 dia, etc.). Os componentes essenciais são:</p>
+            
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <svg class="pattern-svg" viewBox="0 0 100 100">
+                        <!-- Linha de tendência -->
+                        <line x1="10" y1="50" x2="90" y2="50" stroke="#ccc" stroke-width="1" stroke-dasharray="2,2"/>
+                        
+                        <!-- Sombra superior -->
+                        <line x1="50" y1="20" x2="50" y2="40" stroke="var(--svg-stroke)" stroke-width="2"/>
+                        
+                        <!-- Corpo (verde) -->
+                        <rect x="40" y="40" width="20" height="30" fill="var(--svg-fill-green)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <!-- Sombra inferior -->
+                        <line x1="50" y1="70" x2="50" y2="85" stroke="var(--svg-stroke)" stroke-width="2"/>
+                        
+                        <!-- Labels -->
+                        <text x="55" y="25" font-size="8" fill="var(--svg-text)">Máxima</text>
+                        <text x="55" y="55" font-size="8" fill="var(--svg-text)">Fechamento</text>
+                        <text x="55" y="35" font-size="8" fill="var(--svg-text)">Abertura</text>
+                        <text x="55" y="80" font-size="8" fill="var(--svg-text)">Mínima</text>
+                    </svg>
+                    <h3 class="pattern-title">Estrutura do Candle</h3>
+                </div>
+                <div class="pattern-description">
+                    <strong>Corpo:</strong> Diferença entre abertura e fechamento. Verde/Branco quando fechamento > abertura (alta). Vermelho/Preto quando fechamento < abertura (baixa).<br>
+                    <strong>Sombras (Mecas):</strong> Linhas finas que mostram a máxima e mínima do período. A sombra superior representa a máxima e a inferior a mínima.
+                </div>
+            </div>
+            
+            <h2>3. Padrões de Candlestick Únicos (Reversão e Rejeição)</h2>
+            
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <svg class="pattern-svg" viewBox="0 0 100 100">
+                        <!-- Linha de tendência de baixa -->
+                        <line x1="10" y1="20" x2="90" y2="80" stroke="#ff5722" stroke-width="2"/>
+                        
+                        <!-- Sombra superior -->
+                        <line x1="50" y1="40" x2="50" y2="45" stroke="var(--svg-stroke)" stroke-width="2"/>
+                        
+                        <!-- Corpo (verde) -->
+                        <rect x="45" y="45" width="10" height="10" fill="var(--svg-fill-green)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <!-- Sombra inferior (longa) -->
+                        <line x1="50" y1="55" x2="50" y2="80" stroke="var(--svg-stroke)" stroke-width="2"/>
+                        
+                        <!-- Label -->
+                        <text x="50" y="95" font-size="10" text-anchor="middle" fill="var(--svg-text)">Martelo</text>
+                    </svg>
+                    <h3 class="pattern-title">Martelo (Hammer) - Reversão de Baixa para Alta</h3>
+                </div>
+                <div class="pattern-description">
+                    <strong>Descrição:</strong> Corpo pequeno na parte superior, sombra inferior longa (pelo menos 2x o tamanho do corpo). Aparece após tendência de baixa.<br>
+                    <strong>Psicologia:</strong> Vendedores dominaram no início do período, mas compradores empurraram o preço para cima, indicando possível reversão.
+                </div>
+                
+                <div class="example buy-example">
+                    <h4>Exemplo Prático de Compra:</h4>
+                    <p><strong>Cenário:</strong> Ativo em tendência de baixa toca um importante suporte.<br>
+                    <strong>Ação:</strong> Após identificação do Martelo, comprar acima da máxima do candle.<br>
+                    <strong>Stop Loss:</strong> Abaixo da mínima do Martelo.<br>
+                    <strong>Alvo:</strong> Próxima resistência ou projeção de Fibonacci.</p>
+                </div>
+                
+                <div class="example sell-example">
+                    <h4>Exemplo Prático de Venda:</h4>
+                    <p><strong>Cenário:</strong> Martelo formado sem contexto de suporte ou durante tendência lateral.<br>
+                    <strong>Ação:</strong> Aguardar confirmação com próximo candle. Se fechar abaixo do Martelo, considerar venda.<br>
+                    <strong>Stop Loss:</strong> Acima da máxima do Martelo.<br>
+                    <strong>Alvo:</strong> Próximo suporte.</p>
+                </div>
+            </div>
+            
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <svg class="pattern-svg" viewBox="0 0 100 100">
+                        <!-- Linha de tendência de alta -->
+                        <line x1="10" y1="80" x2="90" y2="20" stroke="#4CAF50" stroke-width="2"/>
+                        
+                        <!-- Sombra superior -->
+                        <line x1="50" y1="40" x2="50" y2="45" stroke="var(--svg-stroke)" stroke-width="2"/>
+                        
+                        <!-- Corpo (vermelho) -->
+                        <rect x="45" y="45" width="10" height="10" fill="var(--svg-fill-red)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <!-- Sombra inferior (longa) -->
+                        <line x1="50" y1="55" x2="50" y2="80" stroke="var(--svg-stroke)" stroke-width="2"/>
+                        
+                        <!-- Label -->
+                        <text x="50" y="95" font-size="10" text-anchor="middle" fill="var(--svg-text)">Enforcado</text>
+                    </svg>
+                    <h3 class="pattern-title">Enforcado (Hanging Man) - Reversão de Alta para Baixa</h3>
+                </div>
+                <div class="pattern-description">
+                    <strong>Descrição:</strong> Idêntico ao Martelo, mas aparece após tendência de alta. Corpo pequeno na parte superior, sombra inferior longa.<br>
+                    <strong>Psicologia:</strong> Compradores perderam força e vendedores começaram a dominar, indicando possível reversão.
+                </div>
+                
+                <div class="example buy-example">
+                    <h4>Exemplo Prático de Compra:</h4>
+                    <p><strong>Cenário:</strong> Enforcado formado sem confirmação de baixa ou próximo a suportes importantes.<br>
+                    <strong>Ação:</strong> Aguardar próximo candle. Se fechar acima do Enforcado, considerar compra.<br>
+                    <strong>Stop Loss:</strong> Abaixo da mínima do Enforcado.<br>
+                    <strong>Alvo:</strong> Próxima resistência.</p>
+                </div>
+                
+                <div class="example sell-example">
+                    <h4>Exemplo Prático de Venda:</h4>
+                    <p><strong>Cenário:</strong> Ativo em tendência de alta atinge uma resistência importante e forma Enforcado.<br>
+                    <strong>Ação:</strong> Vender abaixo da mínima do Enforcado após confirmação.<br>
+                    <strong>Stop Loss:</strong> Acima da máxima do Enforcado.<br>
+                    <strong>Alvo:</strong> Próximo suporte.</p>
+                </div>
+            </div>
+            
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <svg class="pattern-svg" viewBox="0 0 100 100">
+                        <!-- Linha de tendência de alta -->
+                        <line x1="10" y1="80" x2="90" y2="20" stroke="#4CAF50" stroke-width="2"/>
+                        
+                        <!-- Sombra superior (longa) -->
+                        <line x1="50" y1="20" x2="50" y2="45" stroke="var(--svg-stroke)" stroke-width="2"/>
+                        
+                        <!-- Corpo (vermelho) -->
+                        <rect x="45" y="45" width="10" height="10" fill="var(--svg-fill-red)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <!-- Sombra inferior -->
+                        <line x1="50" y1="55" x2="50" y2="60" stroke="var(--svg-stroke)" stroke-width="2"/>
+                        
+                        <!-- Label -->
+                        <text x="50" y="95" font-size="10" text-anchor="middle" fill="var(--svg-text)">Estrela da Tarde</text>
+                    </svg>
+                    <h3 class="pattern-title">Estrela da Tarde (Shooting Star) - Reversão de Alta para Baixa</h3>
+                </div>
+                <div class="pattern-description">
+                    <strong>Descrição:</strong> Corpo pequeno na parte inferior, sombra superior longa (pelo menos 2x o tamanho do corpo). Aparece após tendência de alta.<br>
+                    <strong>Psicologia:</strong> Compradores tentaram empurrar o preço para cima, mas vendedores rejeitaram e fecharam próximo da abertura.
+                </div>
+                
+                <div class="example buy-example">
+                    <h4>Exemplo Prático de Compra:</h4>
+                    <p><strong>Cenário:</strong> Estrela da Tarde formada sem contexto de resistência ou durante tendência lateral.<br>
+                    <strong>Ação:</strong> Aguardar confirmação com próximo candle. Se fechar acima da Estrela, considerar compra.<br>
+                    <strong>Stop Loss:</strong> Abaixo da mínima da Estrela.<br>
+                    <strong>Alvo:</strong> Próxima resistência.</p>
+                </div>
+                
+                <div class="example sell-example">
+                    <h4>Exemplo Prático de Venda:</h4>
+                    <p><strong>Cenário:</strong> Ativo em tendência de alta atinge uma resistência importante e forma Estrela da Tarde.<br>
+                    <strong>Ação:</strong> Vender abaixo da mínima da Estrela após confirmação.<br>
+                    <strong>Stop Loss:</strong> Acima da máxima da Estrela.<br>
+                    <strong>Alvo:</strong> Próximo suporte.</p>
+                </div>
+            </div>
+            
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <svg class="pattern-svg" viewBox="0 0 100 100">
+                        <!-- Linha de tendência -->
+                        <line x1="10" y1="50" x2="90" y2="50" stroke="#ccc" stroke-width="1" stroke-dasharray="2,2"/>
+                        
+                        <!-- Sombra superior -->
+                        <line x1="50" y1="20" x2="50" y2="48" stroke="var(--svg-stroke)" stroke-width="2"/>
+                        
+                        <!-- Corpo (muito pequeno) -->
+                        <line x1="50" y1="48" x2="50" y2="52" stroke="var(--svg-stroke)" stroke-width="3"/>
+                        
+                        <!-- Sombra inferior -->
+                        <line x1="50" y1="52" x2="50" y2="80" stroke="var(--svg-stroke)" stroke-width="2"/>
+                        
+                        <!-- Label -->
+                        <text x="50" y="95" font-size="10" text-anchor="middle" fill="var(--svg-text)">Doji</text>
+                    </svg>
+                    <h3 class="pattern-title">Doji - Indecisão do Mercado</h3>
+                </div>
+                <div class="pattern-description">
+                    <strong>Descrição:</strong> Abertura e fechamento muito próximos ou iguais, resultando em corpo quase inexistente. Existem variações como Doji de Pernas Longas e Doji de Lápide.<br>
+                    <strong>Psicologia:</strong> Equilíbrio perfeito entre compradores e vendedores, indicando indecisão e possível reversão.
+                </div>
+                
+                <div class="example buy-example">
+                    <h4>Exemplo Prático de Compra:</h4>
+                    <p><strong>Cenário:</strong> Doji formado após tendência de baixa próximo a suporte importante.<br>
+                    <strong>Ação:</strong> Comprar acima da máxima do Doji após confirmação com próximo candle verde.<br>
+                    <strong>Stop Loss:</strong> Abaixo da mínima do Doji.<br>
+                    <strong>Alvo:</strong> Próxima resistência.</p>
+                </div>
+                
+                <div class="example sell-example">
+                    <h4>Exemplo Prático de Venda:</h4>
+                    <p><strong>Cenário:</strong> Doji formado após tendência de alta próximo a resistência importante.<br>
+                    <strong>Ação:</strong> Vender abaixo da mínima do Doji após confirmação com próximo candle vermelho.<br>
+                    <strong>Stop Loss:</strong> Acima da máxima do Doji.<br>
+                    <strong>Alvo:</strong> Próximo suporte.</p>
+                </div>
+            </div>
+            
+            <h2>4. Padrões de Candlestick Múltiplos</h2>
+            
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <svg class="pattern-svg" viewBox="0 0 100 100">
+                        <!-- Candle 1 (vermelho) -->
+                        <line x1="25" y1="30" x2="25" y2="40" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <rect x="20" y="40" width="10" height="15" fill="var(--svg-fill-red)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <line x1="25" y1="55" x2="25" y2="65" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <!-- Candle 2 (verde - engolfo) -->
+                        <line x1="50" y1="25" x2="50" y2="35" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <rect x="40" y="35" width="20" height="30" fill="var(--svg-fill-green)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <line x1="50" y1="65" x2="50" y2="70" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <!-- Label -->
+                        <text x="50" y="95" font-size="10" text-anchor="middle" fill="var(--svg-text)">Engolfo de Alta</text>
+                    </svg>
+                    <h3 class="pattern-title">Engolfo de Alta (Bullish Engulfing) - Reversão de Baixa</h3>
+                </div>
+                <div class="pattern-description">
+                    <strong>Descrição:</strong> Candle verde (alta) que cobre totalmente o corpo do candle vermelho (baixa) anterior. Aparece após tendência de baixa.<br>
+                    <strong>Psicologia:</strong> Compradores assumiram o controle de forma agressiva, superando completamente a pressão vendedora.
+                </div>
+                
+                <div class="example buy-example">
+                    <h4>Exemplo Prático de Compra:</h4>
+                    <p><strong>Cenário:</strong> Tendência de baixa com Engolfo de Alta formado em suporte importante.<br>
+                    <strong>Ação:</strong> Comprar acima da máxima do candle de Engolfo.<br>
+                    <strong>Stop Loss:</strong> Abaixo da mínima do candle de Engolfo.<br>
+                    <strong>Alvo:</strong> Próxima resistência ou extensão de 61.8% do movimento anterior.</p>
+                </div>
+                
+                <div class="example sell-example">
+                    <h4>Exemplo Prático de Venda:</h4>
+                    <p><strong>Cenário:</strong> Engolfo de Alta formado sem contexto de suporte ou durante tendência lateral.<br>
+                    <strong>Ação:</strong> Aguardar confirmação. Se próximo candle fechar abaixo do Engolfo, considerar venda.<br>
+                    <strong>Stop Loss:</strong> Acima da máxima do Engolfo.<br>
+                    <strong>Alvo:</strong> Próximo suporte.</p>
+                </div>
+            </div>
+            
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <svg class="pattern-svg" viewBox="0 0 100 100">
+                        <!-- Candle 1 (verde) -->
+                        <line x1="25" y1="30" x2="25" y2="35" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <rect x="20" y="35" width="10" height="20" fill="var(--svg-fill-green)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <line x1="25" y1="55" x2="25" y2="65" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <!-- Candle 2 (vermelho - engolfo) -->
+                        <line x1="50" y1="25" x2="50" y2="30" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <rect x="40" y="30" width="20" height="30" fill="var(--svg-fill-red)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <line x1="50" y1="60" x2="50" y2="70" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <!-- Label -->
+                        <text x="50" y="95" font-size="10" text-anchor="middle" fill="var(--svg-text)">Engolfo de Baixa</text>
+                    </svg>
+                    <h3 class="pattern-title">Engolfo de Baixa (Bearish Engulfing) - Reversão de Alta</h3>
+                </div>
+                <div class="pattern-description">
+                    <strong>Descrição:</strong> Candle vermelho (baixa) que cobre totalmente o corpo do candle verde (alta) anterior. Aparece após tendência de alta.<br>
+                    <strong>Psicologia:</strong> Vendedores assumiram o controle de forma agressiva, superando completamente a pressão compradora.
+                </div>
+                
+                <div class="example buy-example">
+                    <h4>Exemplo Prático de Compra:</h4>
+                    <p><strong>Cenário:</strong> Engolfo de Baixa formado sem contexto de resistência ou durante tendência lateral.<br>
+                    <strong>Ação:</strong> Aguardar confirmação. Se próximo candle fechar acima do Engolfo, considerar compra.<br>
+                    <strong>Stop Loss:</strong> Abaixo da mínima do Engolfo.<br>
+                    <strong>Alvo:</strong> Próxima resistência.</p>
+                </div>
+                
+                <div class="example sell-example">
+                    <h4>Exemplo Prático de Venda:</h4>
+                    <p><strong>Cenário:</strong> Tendência de alta com Engolfo de Baixa formado em resistência importante.<br>
+                    <strong>Ação:</strong> Vender abaixo da mínima do candle de Engolfo.<br>
+                    <strong>Stop Loss:</strong> Acima da máxima do candle de Engolfo.<br>
+                    <strong>Alvo:</strong> Próximo suporte ou extensão de 61.8% do movimento anterior.</p>
+                </div>
+            </div>
+            
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <svg class="pattern-svg" viewBox="0 0 100 100">
+                        <!-- Candle 1 (vermelho longo) -->
+                        <line x1="20" y1="30" x2="20" y2="40" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <rect x="15" y="40" width="10" height="20" fill="var(--svg-fill-red)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <line x1="20" y1="60" x2="20" y2="70" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <!-- Candle 2 (pequeno - Doji) -->
+                        <line x1="40" y1="35" x2="40" y2="48" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <line x1="40" y1="48" x2="40" y2="52" stroke="var(--svg-stroke)" stroke-width="3"/>
+                        <line x1="40" y1="52" x2="40" y2="65" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <!-- Candle 3 (verde longo) -->
+                        <line x1="60" y1="25" x2="60" y2="35" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <rect x="55" y="35" width="10" height="25" fill="var(--svg-fill-green)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <line x1="60" y1="60" x2="60" y2="70" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <!-- Label -->
+                        <text x="50" y="95" font-size="10" text-anchor="middle" fill="var(--svg-text)">Estrela da Manhã</text>
+                    </svg>
+                    <h3 class="pattern-title">Estrela da Manhã (Morning Star) - Reversão de Baixa</h3>
+                </div>
+                <div class="pattern-description">
+                    <strong>Descrição:</strong> Padrão de 3 candles: 1) Candle vermelho longo (baixa), 2) Candle pequeno (indecisão), 3) Candle verde longo (alta). Aparece após tendência de baixa.<br>
+                    <strong>Psicologia:</strong> Transição gradual de vendedores para compradores, com período de indecisão no meio.
+                </div>
+                
+                <div class="example buy-example">
+                    <h4>Exemplo Prático de Compra:</h4>
+                    <p><strong>Cenário:</strong> Tendência de baixa com Estrela da Manhã formada em suporte importante.<br>
+                    <strong>Ação:</strong> Comprar acima da máxima do terceiro candle (verde).<br>
+                    <strong>Stop Loss:</strong> Abaixo da mínima do segundo candle (indecisão).<br>
+                    <strong>Alvo:</strong> Próxima resistência ou projeção de Fibonacci.</p>
+                </div>
+                
+                <div class="example sell-example">
+                    <h4>Exemplo Prático de Venda:</h4>
+                    <p><strong>Cenário:</strong> Estrela da Manhã formada sem confirmação ou em contexto desfavorável.<br>
+                    <strong>Ação:</strong> Aguardar confirmação. Se preço romper abaixo do padrão, considerar venda.<br>
+                    <strong>Stop Loss:</strong> Acima da máxima do terceiro candle.<br>
+                    <strong>Alvo:</strong> Próximo suporte.</p>
+                </div>
+            </div>
+            
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <svg class="pattern-svg" viewBox="0 0 100 100">
+                        <!-- Candle 1 (verde longo) -->
+                        <line x1="20" y1="30" x2="20" y2="35" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <rect x="15" y="35" width="10" height="25" fill="var(--svg-fill-green)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <line x1="20" y1="60" x2="20" y2="70" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <!-- Candle 2 (pequeno - Doji) -->
+                        <line x1="40" y1="35" x2="40" y2="48" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <line x1="40" y1="48" x2="40" y2="52" stroke="var(--svg-stroke)" stroke-width="3"/>
+                        <line x1="40" y1="52" x2="40" y2="65" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <!-- Candle 3 (vermelho longo) -->
+                        <line x1="60" y1="30" x2="60" y2="40" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <rect x="55" y="40" width="10" height="20" fill="var(--svg-fill-red)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <line x1="60" y1="60" x2="60" y2="70" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <!-- Label -->
+                        <text x="50" y="95" font-size="10" text-anchor="middle" fill="var(--svg-text)">Estrela da Tarde</text>
+                    </svg>
+                    <h3 class="pattern-title">Estrela da Tarde (Evening Star) - Reversão de Alta</h3>
+                </div>
+                <div class="pattern-description">
+                    <strong>Descrição:</strong> Padrão de 3 candles: 1) Candle verde longo (alta), 2) Candle pequeno (indecisão), 3) Candle vermelho longo (baixa). Aparece após tendência de alta.<br>
+                    <strong>Psicologia:</strong> Transição gradual de compradores para vendedores, com período de indecisão no meio.
+                </div>
+                
+                <div class="example buy-example">
+                    <h4>Exemplo Prático de Compra:</h4>
+                    <p><strong>Cenário:</strong> Estrela da Tarde formada sem confirmação ou em contexto desfavorável.<br>
+                    <strong>Ação:</strong> Aguardar confirmação. Se preço romper acima do padrão, considerar compra.<br>
+                    <strong>Stop Loss:</strong> Abaixo da mínima do terceiro candle.<br>
+                    <strong>Alvo:</strong> Próxima resistência.</p>
+                </div>
+                
+                <div class="example sell-example">
+                    <h4>Exemplo Prático de Venda:</h4>
+                    <p><strong>Cenário:</strong> Tendência de alta com Estrela da Tarde formada em resistência importante.<br>
+                    <strong>Ação:</strong> Vender abaixo da mínima do terceiro candle (vermelho).<br>
+                    <strong>Stop Loss:</strong> Acima da máxima do segundo candle (indecisão).<br>
+                    <strong>Alvo:</strong> Próximo suporte ou projeção de Fibonacci.</p>
+                </div>
+            </div>
+            
+            <h2>5. Mais Padrões de Candlesticks</h2>
+            
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <svg class="pattern-svg" viewBox="0 0 100 100">
+                        <!-- Candle (verde sem sombras) -->
+                        <rect x="35" y="30" width="30" height="40" fill="var(--svg-fill-green)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <!-- Label -->
+                        <text x="50" y="95" font-size="10" text-anchor="middle" fill="var(--svg-text)">Marubozu Verde</text>
+                    </svg>
+                    <h3 class="pattern-title">Marubozu Verde - Forte Pressão Compradora</h3>
+                </div>
+                <div class="pattern-description">
+                    <strong>Descrição:</strong> Candle verde sem sombras, indicando que o preço fechou na máxima do período.<br>
+                    <strong>Psicologia:</strong> Compradores dominaram todo o período, sem ceder espaço para vendedores.
+                </div>
+                
+                <div class="example buy-example">
+                    <h4>Exemplo Prático de Compra:</h4>
+                    <p><strong>Cenário:</strong> Marubozu Verde após rompimento de resistência.<br>
+                    <strong>Ação:</strong> Comprar no próximo candle após confirmação.<br>
+                    <strong>Stop Loss:</strong> Abaixo da mínima do Marubozu.<br>
+                    <strong>Alvo:</strong> Próxima resistência significativa.</p>
+                </div>
+                
+                <div class="example sell-example">
+                    <h4>Exemplo Prático de Venda:</h4>
+                    <p><strong>Cenário:</strong> Marubozu Verde formado após longa tendência de alta.<br>
+                    <strong>Ação:</strong> Aguardar sinal de exaustão ou padrão de reversão.<br>
+                    <strong>Stop Loss:</strong> Acima da máxima do Marubozu.<br>
+                    <strong>Alvo:</strong> Suporte mais próximo.</p>
+                </div>
+            </div>
+            
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <svg class="pattern-svg" viewBox="0 0 100 100">
+                        <!-- Candle 1 (verde) -->
+                        <line x1="35" y1="30" x2="35" y2="40" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <rect x="30" y="40" width="10" height="20" fill="var(--svg-fill-green)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <line x1="35" y1="60" x2="35" y2="70" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <!-- Candle 2 (vermelho dentro do corpo anterior) -->
+                        <line x1="65" y1="35" x2="65" y2="45" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <rect x="60" y="45" width="10" height="10" fill="var(--svg-fill-red)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <line x1="65" y1="55" x2="65" y2="65" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <!-- Label -->
+                        <text x="50" y="95" font-size="10" text-anchor="middle" fill="var(--svg-text)">Harami</text>
+                    </svg>
+                    <h3 class="pattern-title">Harami - Indecisão e Possível Reversão</h3>
+                </div>
+                <div class="pattern-description">
+                    <strong>Descrição:</strong> Candle pequeno totalmente contido dentro do corpo do candle anterior. O segundo candle pode ser verde ou vermelho.<br>
+                    <strong>Psicologia:</strong> Desaceleração do movimento anterior, indicando possível exaustão e reversão.
+                </div>
+                
+                <div class="example buy-example">
+                    <h4>Exemplo Prático de Compra:</h4>
+                    <p><strong>Cenário:</strong> Harami formado após tendência de baixa, com segundo candle verde.<br>
+                    <strong>Ação:</strong> Comprar acima da máxima do segundo candle.<br>
+                    <strong>Stop Loss:</strong> Abaixo da mínima do Harami.<br>
+                    <strong>Alvo:</strong> Resistência mais próxima.</p>
+                </div>
+                
+                <div class="example sell-example">
+                    <h4>Exemplo Prático de Venda:</h4>
+                    <p><strong>Cenário:</strong> Harami formado após tendência de alta, com segundo candle vermelho.<br>
+                    <strong>Ação:</strong> Vender abaixo da mínima do segundo candle.<br>
+                    <strong>Stop Loss:</strong> Acima da máxima do Harami.<br>
+                    <strong>Alvo:</strong> Suporte mais próximo.</p>
+                </div>
+            </div>
+            
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <svg class="pattern-svg" viewBox="0 0 100 100">
+                        <!-- Candle 1 (vermelho) -->
+                        <line x1="25" y1="30" x2="25" y2="40" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <rect x="20" y="40" width="10" height="20" fill="var(--svg-fill-red)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <line x1="25" y1="60" x2="25" y2="70" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <!-- Candle 2 (verde com abertura abaixo da mínima anterior) -->
+                        <line x1="50" y1="25" x2="50" y2="30" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <rect x="45" y="30" width="10" height="25" fill="var(--svg-fill-green)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <line x1="50" y1="55" x2="50" y2="60" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <!-- Label -->
+                        <text x="50" y="95" font-size="10" text-anchor="middle" fill="var(--svg-text)">Piercing Line</text>
+                    </svg>
+                    <h3 class="pattern-title">Piercing Line - Reversão de Baixa Forte</h3>
+                </div>
+                <div class="pattern-description">
+                    <strong>Descrição:</strong> Candle verde que abre abaixo da mínima do candle vermelho anterior, mas fecha acima do meio do corpo do candle anterior.<br>
+                    <strong>Psicologia:</strong> Forte reversão de baixa, com compradores recuperando terreno significativo.
+                </div>
+                
+                <div class="example buy-example">
+                    <h4>Exemplo Prático de Compra:</h4>
+                    <p><strong>Cenário:</strong> Piercing Line formado em suporte importante após tendência de baixa.<br>
+                    <strong>Ação:</strong> Comprar acima da máxima do candle verde.<br>
+                    <strong>Stop Loss:</strong> Abaixo da mínima do Piercing Line.<br>
+                    <strong>Alvo:</strong> Resistência mais próxima.</p>
+                </div>
+                
+                <div class="example sell-example">
+                    <h4>Exemplo Prático de Venda:</h4>
+                    <p><strong>Cenário:</strong> Piercing Line formado sem contexto de suporte ou durante tendência lateral.<br>
+                    <strong>Ação:</strong> Aguardar confirmação. Se próximo candle fechar abaixo, considerar venda.<br>
+                    <strong>Stop Loss:</strong> Acima da máxima do Piercing Line.<br>
+                    <strong>Alvo:</strong> Suporte mais próximo.</p>
+                </div>
+            </div>
+            
+            <div class="pattern-card">
+                <div class="pattern-header">
+                    <svg class="pattern-svg" viewBox="0 0 100 100">
+                        <!-- 3 candles verdes consecutivos -->
+                        <line x1="20" y1="40" x2="20" y2="45" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <rect x="15" y="45" width="10" height="15" fill="var(--svg-fill-green)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <line x1="20" y1="60" x2="20" y2="65" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <line x1="40" y1="35" x2="40" y2="40" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <rect x="35" y="40" width="10" height="20" fill="var(--svg-fill-green)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <line x1="40" y1="60" x2="40" y2="65" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <line x1="60" y1="30" x2="60" y2="35" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <rect x="55" y="35" width="10" height="25" fill="var(--svg-fill-green)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        <line x1="60" y1="60" x2="60" y2="65" stroke="var(--svg-stroke)" stroke-width="1"/>
+                        
+                        <!-- Label -->
+                        <text x="50" y="95" font-size="10" text-anchor="middle" fill="var(--svg-text)">Três Soldados</text>
+                    </svg>
+                    <h3 class="pattern-title">Três Soldados Brancos - Forte Tendência de Alta</h3>
+                </div>
+                <div class="pattern-description">
+                    <strong>Descrição:</strong> Três candles verdes consecutivos, cada um fechando mais alto que o anterior, com aberturas dentro do corpo do candle anterior.<br>
+                    <strong>Psicologia:</strong> Pressão compradora consistente e crescente, indicando forte tendência de alta.
+                </div>
+                
+                <div class="example buy-example">
+                    <h4>Exemplo Prático de Compra:</h4>
+                    <p><strong>Cenário:</strong> Três Soldados formados após rompimento de resistência.<br>
+                    <strong>Ação:</strong> Comprar no pullback para o terceiro candle ou no próximo candle.<br>
+                    <strong>Stop Loss:</strong> Abaixo da mínima do primeiro soldado.<br>
+                    <strong>Alvo:</strong> Próxima resistência significativa.</p>
+                </div>
+                
+                <div class="example sell-example">
+                    <h4>Exemplo Prático de Venda:</h4>
+                    <p><strong>Cenário:</strong> Três Soldados formados após longa tendência de alta.<br>
+                    <strong>Ação:</strong> Aguardar sinal de exaustão ou padrão de reversão.<br>
+                    <strong>Stop Loss:</strong> Acima da máxima do terceiro soldado.<br>
+                    <strong>Alvo:</strong> Suporte mais próximo.</p>
+                </div>
+            </div>
+            
+            <div class="highlight">
+                <h2>6. Principais Padrões de Reversão e Rejeição</h2>
+                <table class="pattern-table">
+                    <thead>
+                        <tr>
+                            <th>Padrão</th>
+                            <th>Tipo</th>
+                            <th>Descrição</th>
+                            <th>Desenho</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Martelo</strong></td>
+                            <td>Reversão</td>
+                            <td>Sinal de compra em tendência de baixa</td>
+                            <td>
+                                <svg width="80" height="80" viewBox="0 0 100 100">
+                                    <line x1="50" y1="40" x2="50" y2="45" stroke="var(--svg-stroke)" stroke-width="2"/>
+                                    <rect x="45" y="45" width="10" height="10" fill="var(--svg-fill-green)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                                    <line x1="50" y1="55" x2="50" y2="80" stroke="var(--svg-stroke)" stroke-width="2"/>
+                                </svg>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Enforcado</strong></td>
+                            <td>Reversão</td>
+                            <td>Sinal de venda em tendência de alta</td>
+                            <td>
+                                <svg width="80" height="80" viewBox="0 0 100 100">
+                                    <line x1="50" y1="40" x2="50" y2="45" stroke="var(--svg-stroke)" stroke-width="2"/>
+                                    <rect x="45" y="45" width="10" height="10" fill="var(--svg-fill-red)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                                    <line x1="50" y1="55" x2="50" y2="80" stroke="var(--svg-stroke)" stroke-width="2"/>
+                                </svg>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Estrela da Tarde</strong></td>
+                            <td>Rejeição</td>
+                            <td>Rejeição em resistência</td>
+                            <td>
+                                <svg width="80" height="80" viewBox="0 0 100 100">
+                                    <line x1="50" y1="20" x2="50" y2="45" stroke="var(--svg-stroke)" stroke-width="2"/>
+                                    <rect x="45" y="45" width="10" height="10" fill="var(--svg-fill-red)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                                    <line x1="50" y1="55" x2="50" y2="60" stroke="var(--svg-stroke)" stroke-width="2"/>
+                                </svg>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Doji de Lápide</strong></td>
+                            <td>Reversão</td>
+                            <td>Reversão após tendência de alta</td>
+                            <td>
+                                <svg width="80" height="80" viewBox="0 0 100 100">
+                                    <line x1="50" y1="20" x2="50" y2="48" stroke="var(--svg-stroke)" stroke-width="2"/>
+                                    <line x1="50" y1="48" x2="50" y2="52" stroke="var(--svg-stroke)" stroke-width="3"/>
+                                    <line x1="50" y1="52" x2="50" y2="55" stroke="var(--svg-stroke)" stroke-width="2"/>
+                                </svg>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Engolfo de Alta</strong></td>
+                            <td>Reversão</td>
+                            <td>Compradores dominam após queda</td>
+                            <td>
+                                <svg width="80" height="80" viewBox="0 0 100 100">
+                                    <rect x="20" y="40" width="10" height="15" fill="var(--svg-fill-red)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                                    <rect x="35" y="35" width="20" height="30" fill="var(--svg-fill-green)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                                </svg>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Estrela da Manhã</strong></td>
+                            <td>Reversão</td>
+                            <td>3 candles: baixa → indecisão → alta</td>
+                            <td>
+                                <svg width="80" height="80" viewBox="0 0 100 100">
+                                    <rect x="15" y="40" width="8" height="15" fill="var(--svg-fill-red)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                                    <line x1="35" y1="45" x2="35" y2="55" stroke="var(--svg-stroke)" stroke-width="3"/>
+                                    <rect x="50" y="35" width="8" height="20" fill="var(--svg-fill-green)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                                </svg>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Marubozu Verde</strong></td>
+                            <td>Continuação</td>
+                            <td>Forte pressão compradora</td>
+                            <td>
+                                <svg width="80" height="80" viewBox="0 0 100 100">
+                                    <rect x="30" y="30" width="20" height="40" fill="var(--svg-fill-green)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                                </svg>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Piercing Line</strong></td>
+                            <td>Reversão</td>
+                            <td>Reversão forte de baixa</td>
+                            <td>
+                                <svg width="80" height="80" viewBox="0 0 100 100">
+                                    <rect x="15" y="40" width="10" height="15" fill="var(--svg-fill-red)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                                    <rect x="35" y="30" width="10" height="25" fill="var(--svg-fill-green)" stroke="var(--svg-stroke)" stroke-width="1"/>
+                                </svg>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h2>7. Dicas para Operar com Price Action</h2>
+            <div class="tips">
+                <ul>
+                    <li><strong>Confirmação:</strong> Sempre aguarde o fechamento do candle para validar o padrão</li>
+                    <li><strong>Contexto:</strong> Padrões são mais confiáveis em suportes/resistências ou após tendências fortes</li>
+                    <li><strong>Volume:</strong> Aumento de volume no padrão aumenta significativamente a confiabilidade</li>
+                    <li><strong>Gestão de Risco:</strong> Use stop loss rigorosamente (abaixo da mínima em compras, acima da máxima em vendas)</li>
+                    <li><strong>Timeframe:</strong> Padrões em gráficos diários/semanais são mais robustos que intraday</li>
+                    <li><strong>Combinação:</strong> Use Price Action com outros conceitos como suporte/resistência e linhas de tendência</li>
+                    <li><strong>Paciência:</strong> Aguarde os melhores setups com alta probabilidade de acerto</li>
+                    <li><strong>Registro:</strong> Mantenha um diário de operações para analisar seus acertos e erros</li>
+                </ul>
+            </div>
+            
+            <h2>8. Conclusão</h2>
+            <p>O Price Action é uma ferramenta poderosa para identificar reversões e rejeições no mercado. Dominar os candlesticks permite ler a psicologia dos participantes e tomar decisões com alta probabilidade de acerto. Esta apostila forneceu uma base sólida com os principais padrões e exemplos práticos.</p>
+            
+            <div class="highlight">
+                <h3>Lembre-se:</h3>
+                <ul>
+                    <li>Nenhum padrão é 100% eficaz</li>
+                    <li>Combine com gestão de risco rigorosa</li>
+                    <li>Pratique em gráficos históricos antes de operar com capital real</li>
+                    <li>O contexto de mercado é mais importante que o padrão isolado</li>
+                    <li>A disciplina é a chave para o sucesso consistente</li>
+                </ul>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2025 Apostila de Price Action - Desenvolvido por SantiagoTECH</p>
+            <div class="contact-info">
+                <p>WhatsApp: <a href="https://wa.me/556392259154">+55 (63) 9 9225-9154</a></p>
+                <p>E-mail: <a href="mailto:natal.santiago.tech@gmail.com">natal.santiago.tech@gmail.com</a></p>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            const themeButton = document.querySelector('.theme-toggle');
+            
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            // Atualizar o texto e ícone do botão
+            if (newTheme === 'dark') {
+                themeButton.innerHTML = '🌙 Tema Escuro';
+            } else {
+                themeButton.innerHTML = '☀️ Tema Claro';
+            }
+        }
+        
+        // Carregar tema salvo
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            const themeButton = document.querySelector('.theme-toggle');
+            
+            document.body.setAttribute('data-theme', savedTheme);
+            
+            // Definir o texto e ícone do botão conforme o tema salvo
+            if (savedTheme === 'dark') {
+                themeButton.innerHTML = '🌙 Tema Escuro';
+            } else {
+                themeButton.innerHTML = '☀️ Tema Claro';
+            }
+        });
+    </script>
+</body>
+</html>
